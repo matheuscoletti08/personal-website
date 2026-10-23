@@ -108,16 +108,6 @@ export const experiments: Project[] = [
 		url: 'https://github.com/matheuscoletti08/fintech-dashboard',
 	},
 	{
-		title: 'visualg-exercises',
-		description: {
-			en: 'A VisualG interpreter in JavaScript, built from the PROA course exercises.',
-			pt: 'Um interpretador de VisualG em JavaScript, feito a partir dos exercícios do PROA.',
-		},
-		technologies: ['JavaScript'],
-		year: '2026',
-		url: 'https://github.com/matheuscoletti08/visualg-exercises',
-	},
-	{
 		title: 'User Management API',
 		description: {
 			en: 'A REST user API in C# with ASP.NET Core, Entity Framework Core and SQL Server — full CRUD with migrations.',
