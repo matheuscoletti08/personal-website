@@ -2,7 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import ProjectRow from '../../components/ProjectRow.astro';
-import { projects } from '../../data/projects';
+import ExperimentRow from '../../components/ExperimentRow.astro';
+import { projects, experiments } from '../../data/projects';
 import { site } from '../../data/site';
 import { getDict, getStaticLangPaths, type Locale } from '../../i18n';
 
@@ -34,12 +35,40 @@ const total = String(projects.length).padStart(2, '0');
 				</li>
 			))}
 		</ol>
+
+		<section class="experiments">
+			<div class="section-head rule-t">
+				<h2 class="h2">{dict.projects.experimentsTitle}</h2>
+				<span class="label">{dict.projects.experimentsTag}</span>
+			</div>
+
+			<ol class="experiment-list">
+				{experiments.map((project) => (
+					<li>
+						<ExperimentRow project={project} lang={lang} />
+					</li>
+				))}
+			</ol>
+		</section>
 	</div>
 </BaseLayout>
 
 <style>
 	.project-list {
 		padding-block: 0.5rem clamp(2rem, 5vw, 4rem);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.section-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		padding-block: 1.1rem 1.5rem;
+	}
+
+	.experiment-list {
+		padding-bottom: clamp(2rem, 5vw, 4rem);
 		border-bottom: 1px solid var(--line);
 	}
 </style>

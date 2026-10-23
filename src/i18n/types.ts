@@ -29,6 +29,7 @@ export interface Dictionary {
 		footerCtaLabel: string;
 		footerCta: string;
 		goToRepo: string;
+		goToSite: string;
 		ariaPrimaryNav: string;
 		ariaHome: string;
 		ariaLanguageSwitcher: string;
@@ -56,6 +57,8 @@ export interface Dictionary {
 		kicker: (total: string) => string;
 		pageTitle: string;
 		lead: string;
+		experimentsTitle: string;
+		experimentsTag: string;
 	};
 	about: {
 		title: string;

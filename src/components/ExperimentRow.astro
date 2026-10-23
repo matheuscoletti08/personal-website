@@ -1,0 +1,64 @@
+---
+import type { Project } from '../data/projects';
+import { getDict, type Locale } from '../i18n';
+
+interface Props {
+	project: Project;
+	lang: Locale;
+}
+
+const { project, lang } = Astro.props;
+const dict = getDict(lang);
+---
+
+<a href={project.url} target="_blank" rel="noopener" class="exp">
+	<span class="title">{project.title}</span>
+	<span class="tech label">{project.technologies.join(' · ')}</span>
+	<span class="go label">{project.kind === 'site' ? dict.common.goToSite : dict.common.goToRepo}</span>
+</a>
+
+<style>
+	.exp {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto 5.5rem;
+		column-gap: 1.5rem;
+		align-items: baseline;
+		padding: 0.8rem 0.25rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.title {
+		font-weight: 500;
+	}
+
+	.tech,
+	.go {
+		color: var(--mid);
+	}
+
+	.go {
+		justify-self: end;
+		text-align: right;
+	}
+
+	.exp:hover .tech,
+	.exp:hover .go {
+		color: var(--ink);
+	}
+
+	@media (max-width: 720px) {
+		.exp {
+			grid-template-columns: minmax(0, 1fr) auto;
+			row-gap: 0.2rem;
+		}
+
+		.tech {
+			grid-column: 1 / -1;
+		}
+
+		.go {
+			grid-column: 2;
+			grid-row: 1;
+		}
+	}
+</style>
