@@ -59,6 +59,10 @@ const t = (pt: string, en: string) => (isEn ? en : pt);
 			</nav>
 
 			<div class="masthead__tools">
+				<div class="lang-switch" role="group" aria-label={t("Idioma da edição", "Edition language")}>
+					<a href="/en/" lang="en-US" aria-current={isEn ? 'page' : undefined}>EN</a>
+					<a href="/pt/" lang="pt-BR" aria-current={isEn ? undefined : 'page'}>PT</a>
+				</div>
 				<div class="theme-switch" role="group" aria-label={t("Tema da edição", "Edition theme")}>
 					<button type="button" data-theme-set="light" aria-pressed="true">{t("DIA", "Light")}</button>
 					<button type="button" data-theme-set="dark" aria-pressed="false">{t("NOITE", "Dark")}</button>
@@ -515,6 +519,10 @@ const t = (pt: string, en: string) => (isEn ? en : pt);
 		<div class="mobile-nav__foot">
 			<p class="mobile-nav__meta">{t("Portfolio · Vol. 2", "Portfolio · Vol. 2")}<br>{t("São Paulo — SP, Brasil", "São Paulo — SP, Brazil")}</p>
 			<div class="mobile-nav__tools">
+				<div class="lang-switch" role="group" aria-label={t("Idioma da edição", "Edition language")}>
+					<a href="/en/" lang="en-US" aria-current={isEn ? 'page' : undefined}>EN</a>
+					<a href="/pt/" lang="pt-BR" aria-current={isEn ? undefined : 'page'}>PT</a>
+				</div>
 				<div class="theme-switch theme-switch--mobile" role="group" aria-label={t("Tema da edição", "Edition theme")}>
 					<button type="button" data-theme-set="light" aria-pressed="true">{t("DIA", "Light")}</button>
 					<button type="button" data-theme-set="dark" aria-pressed="false">{t("NOITE", "Dark")}</button>
