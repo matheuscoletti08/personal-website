@@ -26,6 +26,6 @@ export const site: SiteConfig = {
 	email: 'matheus.coletti08@gmail.com',
 	github: 'https://github.com/matheuscoletti08',
 	linkedin: 'https://www.linkedin.com/in/matheuscoletti08',
-	volume: 'Vol. 1',
+	volume: 'Vol. 2',
 	year: '2026',
 };

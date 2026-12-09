@@ -9,11 +9,9 @@ const { kicker, title, lead } = Astro.props;
 ---
 
 <header class="page-header">
-	<div class="container">
-		<p class="label kicker">{kicker}</p>
-		<h1 class="display-s title">{title}</h1>
-		{lead && <p class="lead body-prose">{lead}</p>}
-	</div>
+	<p class="label kicker">{kicker}</p>
+	<h1 class="display-s title">{title}</h1>
+	{lead && <p class="lead">{lead}</p>}
 </header>
 
 <style>
@@ -31,6 +29,9 @@ const { kicker, title, lead } = Astro.props;
 
 	.lead {
 		margin-top: clamp(1.5rem, 3vw, 2.5rem);
-		max-width: 46ch;
+		max-width: 40ch;
+		font-size: var(--lead);
+		line-height: 1.45;
+		text-wrap: pretty;
 	}
 </style>

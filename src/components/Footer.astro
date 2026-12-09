@@ -59,7 +59,7 @@ const dict = getDict(lang);
 		align-self: flex-start;
 		max-width: 100%;
 		overflow-wrap: anywhere;
-		font-size: clamp(2rem, 5.5vw, 4.5rem);
+		font-size: var(--cta);
 		line-height: 0.95;
 		font-weight: 700;
 		letter-spacing: -0.03em;
@@ -87,6 +87,16 @@ const dict = getDict(lang);
 		.bottom {
 			grid-template-columns: 1fr;
 			row-gap: 0.9rem;
+		}
+	}
+
+	/* shortcut: coarse pointers get the 24px inline target; desktop footer height stays put */
+	@media (pointer: coarse) {
+		.links a,
+		.bottom > a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 1.5rem;
 		}
 	}
 </style>

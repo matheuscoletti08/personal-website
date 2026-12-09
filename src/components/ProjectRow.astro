@@ -20,14 +20,14 @@ const num = String(index + 1).padStart(2, '0');
 		<span class="desc">{project.description[lang]}</span>
 	</span>
 	<span class="cell tech label">{project.technologies.join(' · ')}</span>
-	<span class="cell year label" aria-hidden="true">{project.year}</span>
+	<span class="cell year label">{project.year}</span>
 	<span class="cell go label">{project.kind === 'site' ? dict.common.goToSite : dict.common.goToRepo}</span>
 </a>
 
 <style>
 	.row {
 		display: grid;
-		grid-template-columns: 3.5rem minmax(0, 1fr) auto 4.5rem 6rem;
+		grid-template-columns: 3.5rem minmax(0, 1fr) 14.5rem 4.5rem 6rem;
 		column-gap: 1.5rem;
 		align-items: center;
 		padding: 1.4rem 0.25rem;
@@ -45,7 +45,7 @@ const num = String(index + 1).padStart(2, '0');
 	}
 
 	.name {
-		font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+		font-size: var(--h3);
 		font-weight: 600;
 		letter-spacing: -0.02em;
 		line-height: 1.1;
@@ -55,6 +55,7 @@ const num = String(index + 1).padStart(2, '0');
 	.desc {
 		color: var(--ink-soft);
 		max-width: 52ch;
+		text-wrap: pretty;
 	}
 
 	.tech {
@@ -77,33 +78,84 @@ const num = String(index + 1).padStart(2, '0');
 	.row:hover .desc,
 	.row:hover .tech,
 	.row:hover .year {
-		color: var(--invert-soft);
+		color: var(--hover-soft);
 	}
 
-	@media (max-width: 720px) {
+	@media (max-width: 900px) {
 		.row {
-			grid-template-columns: 2.5rem 1fr;
+			grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+			align-items: start;
 			row-gap: 0.6rem;
-			padding-block: 1.5rem;
+			padding-block: 1.4rem;
 		}
 
 		.num {
 			grid-row: 1;
+			grid-column: 1;
+			padding-top: 0.35em;
 		}
 
 		.main {
-			grid-column: 2;
 			grid-row: 1;
+			grid-column: 2 / -1;
 		}
 
 		.tech {
-			grid-column: 2;
 			grid-row: 2;
+			grid-column: 2;
+			justify-self: start;
 		}
 
-		.year,
-		.go {
+		.year {
 			display: none;
+		}
+
+		.go {
+			display: inline;
+			grid-row: 2;
+			grid-column: 3;
+			justify-self: end;
+		}
+	}
+
+	/* shortcut: 62.8rem calibrado para 1080/1081 com root 16px; recalibrar se gutter/colunas/padding mudarem */
+	@media (min-width: 901px) {
+		@container ledger (max-width: 62.8rem) {
+			.row {
+				grid-template-columns: 2.5rem minmax(0, 1fr) auto auto;
+				grid-template-areas:
+					'num main main main'
+					'. tech year go';
+				align-items: start;
+				row-gap: 0.6rem;
+			}
+
+			.num {
+				grid-area: num;
+				justify-self: start;
+				padding-top: 0.35em;
+			}
+
+			.main {
+				grid-area: main;
+			}
+
+			.tech {
+				grid-area: tech;
+				justify-self: start;
+			}
+
+			.year {
+				grid-area: year;
+				justify-self: end;
+				text-align: right;
+			}
+
+			.go {
+				grid-area: go;
+				justify-self: end;
+				text-align: right;
+			}
 		}
 	}
 </style>

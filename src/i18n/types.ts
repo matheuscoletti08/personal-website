@@ -14,6 +14,7 @@ export interface Dictionary {
 	meta: {
 		tagline: string;
 		role: string;
+		location: string;
 	};
 	nav: {
 		index: string;
@@ -26,11 +27,13 @@ export interface Dictionary {
 		linkedin: string;
 		email: string;
 		backToTop: string;
+		skipToContent: string;
 		footerCtaLabel: string;
 		footerCta: string;
 		goToRepo: string;
 		goToSite: string;
 		ariaPrimaryNav: string;
+		ariaMenu: string;
 		ariaHome: string;
 		ariaLanguageSwitcher: string;
 		ariaThemeLight: string;
@@ -45,7 +48,7 @@ export interface Dictionary {
 		intro: string;
 		archive: string;
 		worksTitle: string;
-		worksTag: string;
+		worksTag: (total: string) => string;
 		viewAll: string;
 		stackTitle: string;
 		stackTag: string;
@@ -54,7 +57,7 @@ export interface Dictionary {
 	projects: {
 		title: string;
 		description: string;
-		kicker: (total: string) => string;
+		kicker: (projects: string, experiments: string) => string;
 		pageTitle: string;
 		lead: string;
 		experimentsTitle: string;
@@ -67,6 +70,7 @@ export interface Dictionary {
 		pageTitle: string;
 		lead: string;
 		bio: string[];
+		portraitAlt: string;
 		portraitCaption: string;
 		indexCard: string;
 		indexCardTag: string;

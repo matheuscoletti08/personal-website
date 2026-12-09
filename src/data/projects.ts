@@ -8,9 +8,22 @@ export interface Project {
 	url: string;
 	/** Where the link points. Defaults to the source repository. */
 	kind?: 'repo' | 'site';
+	/** Curated rank for the home page (1–4). Omit to keep off the home page. */
+	featured?: number;
 }
 
 export const projects: Project[] = [
+	{
+		title: 'ATUE',
+		description: {
+			en: 'A SaaS platform for LGPD compliance aimed at small and medium businesses — scans the public site, prioritises risks and keeps policies and evidence in one place.',
+			pt: 'Uma plataforma SaaS de conformidade com a LGPD para pequenas e médias empresas — analisa o site público, prioriza riscos e reúne políticas e evidências em um só lugar.',
+		},
+		technologies: ['React', '.NET', 'Go', 'Python'],
+		year: '2026',
+		url: 'https://github.com/ATUE-PROA',
+		featured: 1,
+	},
 	{
 		title: 'PMCA Filesystem Server (fork)',
 		description: {
@@ -20,6 +33,7 @@ export const projects: Project[] = [
 		technologies: ['Java', 'Android', 'HTTP'],
 		year: '2026',
 		url: 'https://github.com/matheuscoletti08/pmcaFilesystemServer',
+		featured: 2,
 	},
 	{
 		title: 'Wayclick',
@@ -41,6 +55,7 @@ export const projects: Project[] = [
 		year: '2026',
 		url: 'https://gmjloreto.com.br',
 		kind: 'site',
+		featured: 3,
 	},
 	{
 		title: 'nothing-dotfiles',
@@ -51,6 +66,7 @@ export const projects: Project[] = [
 		technologies: ['bspwm', 'polybar', 'rofi'],
 		year: '2026',
 		url: 'https://github.com/matheuscoletti08/nothing-dotfiles',
+		featured: 4,
 	},
 	{
 		title: 'SPECTRA',

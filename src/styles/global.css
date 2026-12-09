@@ -15,6 +15,15 @@
 	--paper-soft: #f4f4f2;
 	--invert-soft: #b5b5b0;
 
+	/* hover surfaces */
+	--hover-bg: var(--ink);
+	--hover-fg: var(--paper);
+	--hover-soft: var(--invert-soft);
+
+	/* motion */
+	--dur: 200ms;
+	--ease: cubic-bezier(0.2, 0, 0, 1);
+
 	/* type */
 	--font-sans: 'Archivo Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -23,14 +32,18 @@
 	--gutter: clamp(1.25rem, 3.5vw, 3.5rem);
 	--maxw: 1680px;
 	--measure: 62ch;
+	--grid-gap: clamp(0.75rem, 1.6vw, 1.75rem);
 
 	/* scale */
 	--display: clamp(3.25rem, 9.5vw, 9rem);
 	--h1: clamp(2.5rem, 5vw, 4.25rem);
 	--h2: clamp(1.75rem, 3vw, 2.75rem);
-	--body: clamp(1rem, 1.1vw, 1.125rem);
+	--h3: clamp(1.25rem, 2.2vw, 1.9rem);
+	--body: clamp(1.0625rem, 1.15vw, 1.1875rem);
+	--lead: clamp(1.1875rem, 1.6vw, 1.5rem);
 	--small: 0.875rem;
-	--label: 0.72rem;
+	--label: 0.75rem;
+	--cta: clamp(2.25rem, 6vw, 4.5rem);
 }
 
 html[data-theme='dark'] {
@@ -40,10 +53,14 @@ html[data-theme='dark'] {
 	--ink: #ecece7;
 	--ink-soft: #b7b7b2;
 	--mid: #8f8f8a;
-	--line: #3d3d3b;
+	--line: #55554f;
 	--paper: #0d0d0c;
 	--paper-soft: #161615;
 	--invert-soft: #5a5a56;
+
+	--hover-bg: #1c1c1a;
+	--hover-fg: var(--ink);
+	--hover-soft: var(--mid);
 }
 
 /* ---------- reset ---------- */
@@ -69,8 +86,8 @@ body {
 	line-height: 1.6;
 	text-rendering: optimizeLegibility;
 	transition:
-		background-color 0.2s ease,
-		color 0.2s ease;
+		background-color var(--dur) var(--ease),
+		color var(--dur) var(--ease);
 }
 
 h1,
@@ -112,6 +129,26 @@ a {
 	outline-offset: 3px;
 }
 
+.skip-link {
+	position: fixed;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 10;
+	padding: 0.75rem 1rem;
+	background: var(--ink);
+	color: var(--paper);
+	transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+	transform: translateY(0);
+}
+
+/* the skip target is not an interactive control */
+main:focus {
+	outline: none;
+}
+
 /* ---------- layout ---------- */
 
 .container {
@@ -124,7 +161,7 @@ a {
 .grid {
 	display: grid;
 	grid-template-columns: repeat(12, 1fr);
-	column-gap: clamp(0.75rem, 1.6vw, 1.75rem);
+	column-gap: var(--grid-gap);
 }
 
 /* ---------- rules ---------- */
@@ -162,13 +199,14 @@ a {
 	line-height: 1.05;
 	font-weight: 600;
 	letter-spacing: -0.02em;
+	text-wrap: balance;
 }
 
 .label {
 	font-family: var(--font-mono);
 	font-size: var(--label);
 	line-height: 1.5;
-	letter-spacing: 0.14em;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	font-weight: 500;
 }
@@ -181,20 +219,21 @@ a {
 	max-width: var(--measure);
 	font-size: var(--body);
 	line-height: 1.7;
+	text-wrap: pretty;
 }
 
 /* ---------- interaction ---------- */
 
 .hover-invert {
 	transition:
-		color 0.18s ease,
-		background-color 0.18s ease,
-		border-color 0.18s ease;
+		color var(--dur) var(--ease),
+		background-color var(--dur) var(--ease),
+		border-color var(--dur) var(--ease);
 }
 
 .hover-invert:hover {
-	background-color: var(--ink);
-	color: var(--paper);
+	background-color: var(--hover-bg);
+	color: var(--hover-fg);
 }
 
 .u-link {
@@ -211,7 +250,7 @@ a {
 	background-color: currentColor;
 	transform: scaleX(0);
 	transform-origin: right;
-	transition: transform 0.25s ease;
+	transition: transform var(--dur) var(--ease);
 }
 
 .u-link:hover::after {
@@ -234,4 +273,26 @@ a {
 		transition-duration: 0.01ms !important;
 		animation-duration: 0.01ms !important;
 	}
+}
+
+/* v2 additions */
+.theme-wipe {
+	position: fixed;
+	inset: 0;
+	z-index: 500;
+	background: var(--ink);
+	transform: scaleY(0);
+	transform-origin: top;
+	opacity: 0;
+	pointer-events: none;
+}
+.theme-wipe.is-running { opacity: 1; animation: theme-wipe 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes theme-wipe {
+	0% { transform: scaleY(0); transform-origin: top; }
+	45% { transform: scaleY(1); transform-origin: top; }
+	55% { transform: scaleY(1); transform-origin: bottom; }
+	100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.theme-wipe { display: none !important; }
 }
